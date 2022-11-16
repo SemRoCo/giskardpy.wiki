@@ -1,5 +1,5 @@
 # Installation
-- [Install Giskard](https://github.com/SemRoCo/giskardpy/wiki/Installation)
+- [Install Giskard](https://github.com/SemRoCo/giskardpy/blob/master/README.md)
 - [PyCharm Setup](https://github.com/SemRoCo/giskardpy/wiki/PyCharm-Setup)
 
 # About
