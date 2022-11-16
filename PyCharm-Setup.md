@@ -16,7 +16,7 @@ I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a st
 
 7. Mark your src folders as source root. You have to do this for all of the python packages in your workspace. 
 
-[[/images/pycharm/giskardpy_source-root_final.png|ALT TEXT]]
+<img src="images/pycharm/giskardpy_source-root_final.png" width="20%">
 
 8. Go into `Settings→Tools→Python Integrated Tools` and set testing to `pytest`.
 9. On the top right, click on the run drop down menu, click `Edit Configurations…`, on the bottom of the new window click `Edit configuration` templates, go to Python Tests/pytest, add `-s` to Additional Arguments, to make PyCharm print console outputs while running tests
