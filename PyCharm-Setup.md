@@ -11,7 +11,7 @@ I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a st
 5. If everything went right, you should be able to `import rospy` in PyCharm's python console.
 6. If you have custom messages, like we have in giskardpy, you need to mark the dist-packages as source. Since this folder contains a giskardpy folder, you need to exclude it to avoid name conflicts 
 
-<img src="https://user-images.githubusercontent.com/4130471/202163231-6535d139-981a-4bba-ab9c-46074e2ee224.png" width="49%">
+<img src="/images/pycharm/giskardpy_dist-packages.png" width="49%">
 <img src="https://user-images.githubusercontent.com/4130471/202165609-315fb7ce-7485-422d-9cf6-b4418d483481.png" width="49%">
 
 7. Mark your src folders as source root. You have to do this for all of the python packages in your workspace. 
