@@ -74,6 +74,7 @@ giskard.overwrite_external_collision_avoidance('omni_drive',
 
 # Start Giskard.
 giskard.live()
+
 ```
 The essence is that you instantiate Giskard, call a functions to configure it and then call `giskard.live()`.
 Check out the [class](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/default_giskard.py) doc strings to see what can be configured. 
