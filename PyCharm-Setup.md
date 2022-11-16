@@ -12,7 +12,7 @@ I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a st
 6. If you have custom messages, like we have in giskardpy, you need to mark the dist-packages as source. Since this folder contains a giskardpy folder, you need to exclude it to avoid name conflicts 
 
 <img src="images/pycharm/giskardpy_dist-packages.png" width="49%">
-<img src="../images/pycharm/giskardpy_exclude_giskardpy.png" width="49%">
+<img src="images/pycharm/giskardpy_exclude_giskardpy.png" width="49%">
 
 7. Mark your src folders as source root. You have to do this for all of the python packages in your workspace. 
 
