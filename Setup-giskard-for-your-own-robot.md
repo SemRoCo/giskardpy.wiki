@@ -43,7 +43,8 @@ giskard.add_robot_from_parameter_server(parameter_name='robot_description',
 giskard.add_sync_tf_frame('map', 'odom_combined')
 
 # Tell giskard what kind of driver the robot should have. It has to connect to the root link of the robot in it's urdf
-giskard.add_omni_drive_joint(parent_link_name='odom_combined',
+giskard.add_omni_drive_joint(name='omni_drive',
+                             parent_link_name='odom_combined',
                              child_link_name='base_footprint',
                              translation_velocity_limit=0.4,
                              rotation_velocity_limit=0.2,
@@ -66,7 +67,7 @@ giskard.add_base_cmd_velocity(cmd_vel_topic='/pr2_calibrated_with_ft2_without_vi
                               track_only_velocity=False)
 
 # Update the collision avoidance of the base to keep as distance of 20cm
-giskard.overwrite_external_collision_avoidance('brumbrum',
+giskard.overwrite_external_collision_avoidance('omni_drive',
                                                number_of_repeller=2,
                                                soft_threshold=0.2,
                                                hard_threshold=0.1)
