@@ -1,6 +1,7 @@
 # Installation
 - [Install Giskard](https://github.com/SemRoCo/giskardpy/blob/master/README.md)
 - [PyCharm Setup](https://github.com/SemRoCo/giskardpy/wiki/PyCharm-Setup)
+- [Setup Giskard for your own robot](https://github.com/SemRoCo/giskardpy/wiki/Setup-giskard-for-your-own-robot)
 
 # About
 - [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
