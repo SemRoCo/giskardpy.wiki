@@ -11,12 +11,12 @@ I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a st
 5. If everything went right, you should be able to `import rospy` in PyCharm's python console.
 6. If you have custom messages, like we have in giskardpy, you need to mark the dist-packages as source. Since this folder contains a giskardpy folder, you need to exclude it to avoid name conflicts 
 
-<img src="/images/pycharm/giskardpy_dist-packages.png" width="49%">
-<img src="https://user-images.githubusercontent.com/4130471/202165609-315fb7ce-7485-422d-9cf6-b4418d483481.png" width="49%">
+<img src="../images/pycharm/giskardpy_dist-packages.png" width="49%">
+<img src="../images/pycharm/giskardpy_exclude_giskardpy.png" width="49%">
 
 7. Mark your src folders as source root. You have to do this for all of the python packages in your workspace. 
 
-![giskardpy_source-root_final](https://user-images.githubusercontent.com/4130471/202166462-8fe5e2d2-fa51-4856-a865-dde42d156333.png)
+![giskardpy_source-root_final](../images/pycharm/giskardpy_source-root_final.png)
 
 8. Go into `Settings→Tools→Python Integrated Tools` and set testing to `pytest`.
 9. On the top right, click on the run drop down menu, click `Edit Configurations…`, on the bottom of the new window click `Edit configuration` templates, go to Python Tests/pytest, add `-s` to Additional Arguments, to make PyCharm print console outputs while running tests
