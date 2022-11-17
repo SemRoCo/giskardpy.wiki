@@ -1,5 +1,8 @@
 Giskard is designed as a ROS action server similar to MoveIt!, which lies between the user and a robot.
+
 <img src="images/architecture.png" width="49%">
+
+
 A user can make changes to the world model or define a motion task with a combination of predefined goal types. 
 Once a motion has been requested by a user, Giskard will first translate it into a set of constraints and then instantiate a QP-Builder. 
 The QP-Builder contains compiled C++ functions that will setup a QP parameterized with Giskard’s current state. 
