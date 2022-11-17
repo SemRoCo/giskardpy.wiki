@@ -129,7 +129,7 @@ The function `self.get_fk` is the primary way of introducing a dependency to joi
 With it's help, you can implement basically any geometric constraint.
 
 #### The GodMap
-Giskard's GodMap is explained here in more detail.
+Giskard's [GodMap](https://github.com/SemRoCo/giskardpy/wiki/GodMap) is explained here in more detail.
 It is basically a fancy global dict. 
 Everything is saved in it and it can create symbols to everything in it, allowing you to write expressions that reacting to changes that happen during planning.
 For example ```self.god_map.to_expr(identifier.time)``` will give a symbol that get substituted with number that counts the planning steps.
