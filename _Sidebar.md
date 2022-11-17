@@ -9,6 +9,7 @@
 
 # Tutorials
 - [tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
+- [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
 
 # Troubleshooting
 - [Troubleshooting](https://github.com/SemRoCo/giskardpy/wiki/troubleshooting)
