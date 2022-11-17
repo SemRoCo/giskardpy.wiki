@@ -112,3 +112,13 @@ Our `make_constraints` could now look like this
                                          reference_velocity=self.max_velocity,
                                          weight=self.weight)
 ```
+#### add_constraints
+The function `add_vector_goal_constraints` is one of a few wrapper for the [`add_constraint`](https://github.com/SemRoCo/giskardpy/blob/88200b9815054d6406f36b2e8bbd99a9e9eecbf9/src/giskardpy/goals/goal.py#L244) function, which is the primary function to add new constraints to a motion problem.
+Its parameters are:
+1. `task_expression`: a CasADi expression that uses free variables of the system (e.g. the robot's joints) to describe a task space
+2. `lower_error` and `upper_error`: sets bounds on the allowed error for `task_expression`
+4. `weight`: sets the weight of this constraint, should be one of `WEIGHT_BELOW_CA` or `WEIGHT_ABOVE_CA`
+5. `reference_velocity`: how fast the `task_expression` is expected to change usually a constant value used for internal normalization
+6. `name`: a unique name for the constraint.
+7. `lower_slack_limit` and `upper_slack_limit`: how much `lower_error` and `upper_error` can be violated. These parameters are optional and shouldn't be set unless you know what you are doing
+All parameters except for `name` can be CasADi expressions.
