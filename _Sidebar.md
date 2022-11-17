@@ -4,8 +4,9 @@
 
 # About
 - [Architecture](https://github.com/SemRoCo/giskardpy/wiki/Architecture)
-- [Homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
+- [Homogenous Transformation Matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
+- [Collision Avoidance](https://github.com/SemRoCo/giskardpy/wiki/Collision-Avoidance)
 - [GodMap](https://github.com/SemRoCo/giskardpy/wiki/GodMap)
 
 # Tutorials
