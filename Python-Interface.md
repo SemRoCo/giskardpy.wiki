@@ -39,7 +39,7 @@ Use these functions to influence the collision avoidance.
 ```python
 giskard.allow_all_collisions()
 giskard.allow_self_collision()
-giskard.avoid_all_collisions()  You only need this function, if you want to be specific, because it is the default.
+giskard.avoid_all_collisions() # You only need this function, if you want to be specific, because it is the default.
 giskard.allow_collision(robot_links=(CollisionEntry.ALL,), body_b=CollisionEntry.ALL, link_bs=(CollisionEntry.ALL,))
 giskard.avoid_collision(min_dist, robot_links=(CollisionEntry.ALL,), body_b=CollisionEntry.ALL, link_bs=(CollisionEntry.ALL,))
 ```
