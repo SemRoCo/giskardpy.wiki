@@ -45,6 +45,7 @@ Vectors are represented as 4d vectors:
 	0
 	\end{bmatrix}
 ```
+In code please use `r_V_t`.
 
 ### Properties
 Using this representation, you can easily combine transforms, vectors and rotations by only making sure that the inner frame names math, e.g.
