@@ -3,7 +3,7 @@
 - [PyCharm Setup](https://github.com/SemRoCo/giskardpy/wiki/PyCharm-Setup)
 
 # About
-- [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
+- [Architecture](https://github.com/SemRoCo/giskardpy/wiki/Architecture)
 - [Homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
 - [GodMap](https://github.com/SemRoCo/giskardpy/wiki/GodMap)
