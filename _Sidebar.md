@@ -5,6 +5,7 @@
 
 # About
 - [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
+- [homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 
 # Tutorials
 - [tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
