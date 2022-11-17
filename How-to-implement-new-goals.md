@@ -126,3 +126,5 @@ Its parameters are:
 7. `lower_slack_limit` and `upper_slack_limit`: how much `lower_error` and `upper_error` can be violated. These parameters are optional and shouldn't be set unless you know what you are doing
 
 All parameters except for `name` can be CasADi expressions.
+The function `self.get_fk` is the primary way of introducing a dependency to joints to the `task_expression`.
+With it's help, you can implement basically any geometric constraint.
