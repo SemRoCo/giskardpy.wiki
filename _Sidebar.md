@@ -5,11 +5,11 @@
 
 # About
 - [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
-- [homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
+- [Homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
 
 # Tutorials
-- [tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
+- [Tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
 - [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
 
 # Troubleshooting
