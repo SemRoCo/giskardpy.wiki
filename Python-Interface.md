@@ -1,3 +1,4 @@
+## Setting goals
 The class [''GiskardWrapper''](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/python_interface.py) is a python wrapper around Giskard's action server interface. It can be imported like this
 ```python
 from giskardpy.python_interface import GiskardWrapper
@@ -30,3 +31,16 @@ giskard_wrapper.add_cmd()
 to start a new motion task. 
 A more complex script to show these functions in action can be found [here](https://github.com/SemRoCo/giskardpy/blob/master/scripts/python_interface_example.py). 
 To run it, you need the PR2 in standalone mode. 
+
+## Collision Avoidance
+Collision Avoidance
+
+Use these functions to influence the collision avoidance.
+```python
+giskard.allow_all_collisions()
+giskard.allow_self_collision()
+giskard.avoid_all_collisions()  You only need this function, if you want to be specific, because it is the default.
+giskard.allow_collision(robot_links=(CollisionEntry.ALL,), body_b=CollisionEntry.ALL, link_bs=(CollisionEntry.ALL,))
+giskard.avoid_collision(min_dist, robot_links=(CollisionEntry.ALL,), body_b=CollisionEntry.ALL, link_bs=(CollisionEntry.ALL,))
+```
+
