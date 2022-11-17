@@ -33,8 +33,6 @@ A more complex script to show these functions in action can be found [here](http
 To run it, you need the PR2 in standalone mode. 
 
 ## Collision Avoidance
-Collision Avoidance
-
 Use these functions to influence the collision avoidance.
 ```python
 giskard_wrapper.allow_all_collisions()
