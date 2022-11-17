@@ -212,7 +212,7 @@ if __name__ == '__main__':
         print("program interrupted before completion")
 ```
 
-To run the script you need Giskard in standalone mode
+To run the script you first need Giskard in standalone mode
 ```
 roslaunch giskardpy giskardpy_pr2_standalone.launch
 ```
