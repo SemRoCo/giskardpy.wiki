@@ -14,7 +14,7 @@ Run:
 rosrun rqt_py_trees rqt_py_trees
 ```
 This will give you something like this, the actual tree may look different though.
-<img src="images/rqt_py_trees_screenshot.png.png" width="49%">
+<img src="images/rqt_py_trees_screenshot.png" width="49%">
 
 
 
