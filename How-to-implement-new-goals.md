@@ -133,7 +133,7 @@ Expressions are evaluated during the motion planning and will therefore have cha
 You can use `self.add_debug_expr`, `self.add_debug_matrix` and `self.add_debug_vector` to add additional arbitrary expressions that are evaluated each time the other expressions are evaluated as well.
 Now you can add
 ```python
-self.configure_PlotDebugExpressions(enabled=True)
+giskard.configure_PlotDebugExpressions(enabled=True)
 ```
 to your Giskard config and it will plot the evolution of these expressions over time in `giskardpy/tmp`, after each motion planning attempt.
 This will slow Giskard down, so be sure to remove it once you are done with debugging.
