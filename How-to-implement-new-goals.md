@@ -30,11 +30,13 @@ class MyAwesomeGoal(Goal):
 In the `__init__` function, you should add parameters that you need.
 These are the parameters that a user will send to you.
 Since this will go over a ROS/json interface, we only support the following types at the moment: 
+
 1. int/float
 2. str
 3. lists containing int, float and str
 4. dicts mapping int, float and str
 5. all ROS messages
+
 You can also make parameters optional, by assigning default values.
 In the `__init__` you can also do some preprocessing and save the data as class attributes.
 Lets assume we want to reimplement Giskard Pointing constraint.
@@ -64,7 +66,7 @@ Be sure to always call `super().__init__()` at the beginning.
 The base `Goal` class has a bunch of predefined helper functions, check out the class for more information.
 If you are working with links and joints, you should always use `self.world.get_link_name` or `self.world.get_joint_name` to figure out how that link is named internally.
 For example, if you have a PR2 robot, the internal name of `base_footprint` is probably `pr2/base_footprint`. 
-But as long as there is only one `base_footprint` in general, you can hide this from the user.
+But as long as there is only one `base_footprint` in general, you can hide this from the user, because `self.world.get_link_name('base_footprint', None)` will return `pr2/base_footprint`.
 
 The `self.transform_msg` function is also very useful. 
 It will use Giskards internal world model to transform the message into a different frame.
@@ -72,11 +74,11 @@ If the frame is not known to Giskard, it will use tf as a backup.
 
 ### Implement \_\_str\_\_
 Now you should implement `__str__`.
-This function is used to create a unique str for your goal, in case multiple are added at the same time.
+This function is used to create a unique string representation for your goal, for the case where multiple are added at the same time.
 For the pointing constraint we will use the root and tip to do so, since adding two pointing goals for the root and tip doesn't make much sense.
 ```python
     def __str__(self):
-        s = super().__str__()
+        s = super().__str__() # returns the class name as string
         return f'{s}/{self.root}/{self.tip}'
 ```
 Chose an expressive name, because it will make debugging easier.
@@ -84,8 +86,8 @@ Chose an expressive name, because it will make debugging easier.
 ### Implement make_constraints
 Now implement `make_constraints`.
 This is where you will use your goal parameters to create motion constraints.
-The constraints programmed as symbolic expressions, for which we use [CasADi](https://web.casadi.org/).
-You are basically using symbols that refer to certain values to creating mathematical that are evaluated in a loop during motion planning.
+The constraints are programmed as symbolic expressions, for which we use [CasADi](https://web.casadi.org/).
+You are basically using symbols that refer to certain values to create mathematical expressions that are evaluated in a loop during motion planning.
 They are not evaluated when `make_constraints` is executed!
 Again, the `Goal` base class has a bunch of functions to help you with that.
 You should also do
@@ -94,7 +96,7 @@ import giskardpy.utils.tfwrapper as tf
 from giskardpy import casadi_wrapper as w
 ```
 The first one gives you a more convenient interface to tf.
-The second one is a wrapper around CasADi which gives numpy like functions.
+The second one is a wrapper for CasADi which gives numpy like functions.
 You should only use the wrapper instead of CasADi directly.
 Our `make_constraints` could now look like this
 ```python
@@ -113,12 +115,14 @@ Our `make_constraints` could now look like this
                                          weight=self.weight)
 ```
 #### add_constraints
-The function `add_vector_goal_constraints` is one of a few wrapper for the [`add_constraint`](https://github.com/SemRoCo/giskardpy/blob/88200b9815054d6406f36b2e8bbd99a9e9eecbf9/src/giskardpy/goals/goal.py#L244) function, which is the primary function to add new constraints to a motion problem.
+The function `add_vector_goal_constraints` is one of a few wrappers for the [`add_constraint`](https://github.com/SemRoCo/giskardpy/blob/88200b9815054d6406f36b2e8bbd99a9e9eecbf9/src/giskardpy/goals/goal.py#L244) function, which is the primary function to add new constraints to a motion problem.
 Its parameters are:
+
 1. `task_expression`: a CasADi expression that uses free variables of the system (e.g. the robot's joints) to describe a task space
 2. `lower_error` and `upper_error`: sets bounds on the allowed error for `task_expression`
 4. `weight`: sets the weight of this constraint, should be one of `WEIGHT_BELOW_CA` or `WEIGHT_ABOVE_CA`
 5. `reference_velocity`: how fast the `task_expression` is expected to change usually a constant value used for internal normalization
 6. `name`: a unique name for the constraint.
 7. `lower_slack_limit` and `upper_slack_limit`: how much `lower_error` and `upper_error` can be violated. These parameters are optional and shouldn't be set unless you know what you are doing
+
 All parameters except for `name` can be CasADi expressions.
