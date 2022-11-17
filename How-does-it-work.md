@@ -1,1 +1,1 @@
-<img src="images/architecture.pdf" width="49%">
+<img src="images/architecture.png" width="49%">
