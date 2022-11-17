@@ -1,1 +1,1 @@
-todo
+<img src="images/pycharm/architecture.pdf" width="49%">
