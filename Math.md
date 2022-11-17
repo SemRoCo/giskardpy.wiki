@@ -10,7 +10,7 @@ The 4x4 matrix $_rT_t$ refers to the transformation matrix to transform from $t$
 ```
 In code please use `r_T_t` to refer to such matrices.
 
-Rotation matrices are also represented as 4x4 matrices.When talking about rotation matrices, where the translation component is 0.
+Rotation matrices are also represented as 4x4 matrices, where the translation component is 0.
 ```math
 {_rR_t} =\begin{bmatrix}
 	r_{0,0} & r_{0,1} & r_{0,2} & 0 \\
