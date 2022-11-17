@@ -128,6 +128,14 @@ All parameters except for `name` can be CasADi expressions.
 The function `self.get_fk` is the primary way of introducing a dependency to joints to the `task_expression`.
 With it's help, you can implement basically any geometric constraint.
 
+#### The GodMap
+Giskard's GodMap is explained here in more detail.
+It is basically a fancy global dict. 
+Everything is saved in it and it can create symbols to everything in it, allowing you to write expressions that reacting to changes that happen during planning.
+For example ```self.god_map.to_expr(identifier.time)``` will give a symbol that get substituted with number that counts the planning steps.
+For debugging, the function ```self.god_map.evaluate_expr``` is also useful, as it can evaluate any expression with the current state of the god_map.
+
+
 #### Debug Expressions
 Expressions are evaluated during the motion planning and will therefore have changing values, making debugging them a little tricky.
 You can use `self.add_debug_expr`, `self.add_debug_matrix` and `self.add_debug_vector` to add additional arbitrary expressions that are evaluated each time the other expressions are evaluated as well.
