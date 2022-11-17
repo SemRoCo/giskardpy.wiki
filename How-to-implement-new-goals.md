@@ -1,3 +1,4 @@
+### WIP
 ## Create a file for your new goal
 There are two ways to do this.
 1. is to add a new file in Giskard's [goal folder](https://github.com/SemRoCo/giskardpy/tree/master/src/giskardpy/goals).
