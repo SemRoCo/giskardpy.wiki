@@ -7,6 +7,7 @@
 - [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
 - [Homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
+- [GodMap](https://github.com/SemRoCo/giskardpy/wiki/GodMap)
 
 # Tutorials
 - [Tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
