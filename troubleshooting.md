@@ -3,7 +3,7 @@
 - Giskard will stop planning if it finds a local minimum and returns success. For example, it might get stuck in a stable position behind an object that is blocking the path. There is no check if the goal is properly satisfied, because this is not necessarily wanted.
 - The collision avoidance can get unstable if there are to many objects in unfortunate configurations close to the robot.
 
-# Debugging WIP
+# Debugging
 ## Debugging behavior trees
 You can use rqt_py_trees to look into Giskard's behavior tree during runtime.
 ```
