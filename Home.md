@@ -1,17 +1,1 @@
-# Installation
-- [Install Giskard](https://github.com/SemRoCo/giskardpy/blob/master/README.md)
-- [PyCharm Setup](https://github.com/SemRoCo/giskardpy/wiki/PyCharm-Setup)
-- [Setup Giskard for your own robot](https://github.com/SemRoCo/giskardpy/wiki/Setup-giskard-for-your-own-robot)
-
-# About
-- [How does it work](https://github.com/SemRoCo/giskardpy/wiki/How-does-it-work)
-- [homogenous transformation matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
-- [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
-
-# Tutorials
-- [tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
-- [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
-
-# Troubleshooting
-- [Troubleshooting](https://github.com/SemRoCo/giskardpy/wiki/troubleshooting)
-
+Giskard is an open source motion planning framework for ROS, which uses constraint and optimization based task space control to generate trajectories for the whole body of mobile manipulators.
