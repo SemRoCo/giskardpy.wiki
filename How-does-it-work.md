@@ -1,1 +1,1 @@
-<img src="images/pycharm/architecture.pdf" width="49%">
+<img src="images/architecture.pdf" width="49%">
