@@ -1,6 +1,6 @@
 ### Transforms
 Giskard uses homogeneous transformation matrices to represent transforms.
-The 4x4 matrix $_rT_t$ refers to the transformation matrix to transform from $t$ to $r$, or the pose for $t$ relative to $r$, with:
+The 4x4 matrix $_rT_t$ refers to the transformation matrix to transform things from frame $t$ to frame $r$, or the pose for $t$ relative to $r$, with:
 ```math
 {_rT_t} =\begin{bmatrix}
 	r_{0,0} & r_{0,1} & r_{0,2} & x \\
