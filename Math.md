@@ -1,3 +1,4 @@
+### Transforms
 Giskard uses homogeneous transformation matrices to represent transforms.
 The 4x4 matrix $_rT_t$ refers to the transformation matrix to transform from $t$ to $r$, or the pose for $t$ relative to $r$, with:
 ```math
@@ -10,6 +11,7 @@ The 4x4 matrix $_rT_t$ refers to the transformation matrix to transform from $t$
 ```
 In code please use `r_T_t` to refer to such matrices.
 
+### Rotation matrices
 Rotation matrices are also represented as 4x4 matrices, where the translation component is 0.
 ```math
 {_rR_t} =\begin{bmatrix}
@@ -21,6 +23,7 @@ Rotation matrices are also represented as 4x4 matrices, where the translation co
 ```
 In code please use `r_R_t`.
 
+### Points
 Points are represented as 4d vectors:
 ```math
 {_rP_t} =\begin{bmatrix}
@@ -32,6 +35,7 @@ Points are represented as 4d vectors:
 ```
 In code please use `r_P_t`.
 
+### Vectors
 Vectors are represented as 4d vectors:
 ```math
 {_rV_t} =\begin{bmatrix}
@@ -42,11 +46,13 @@ Vectors are represented as 4d vectors:
 	\end{bmatrix}
 ```
 
+### Properties
 Using this representation, you can easily combine transforms, vectors and rotations by only making sure that the inner frame names math, e.g.
 ```python
 a_T_c = np.dot(a_T_b, b_T_c)
 c_T_a = inverse_frame(a_T_c) # from giskardpy.utils.math import inverse_frame
 a_R_c = np.dot(a_T_b, b_R_c)
+c_R_a = a_R_c.T # for rotation matrices, the inverse is equal to the transpose
 a_P_c = np.dot(a_T_b, b_P_c)
 a_V_c = np.dot(a_T_b, b_V_c)
 a_V_error = a_P_p2 - a_P_p1
