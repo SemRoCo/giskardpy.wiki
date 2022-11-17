@@ -10,7 +10,7 @@
 
 # Tutorials
 - [Setup Giskard for your own robot](https://github.com/SemRoCo/giskardpy/wiki/Setup-giskard-for-your-own-robot)
-- [Tutorials](https://github.com/SemRoCo/giskardpy/wiki/Tutorials)
+- [Python Interface](https://github.com/SemRoCo/giskardpy/wiki/Python-Interface)
 - [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
 
 # Troubleshooting
