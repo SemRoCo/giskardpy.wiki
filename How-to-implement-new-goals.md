@@ -1,4 +1,3 @@
-### WIP
 ## Create a file for your new goal
 There are two ways to do this.
 1. is to add a new file in Giskard's [goal folder](https://github.com/SemRoCo/giskardpy/tree/master/src/giskardpy/goals).
@@ -128,3 +127,13 @@ Its parameters are:
 All parameters except for `name` can be CasADi expressions.
 The function `self.get_fk` is the primary way of introducing a dependency to joints to the `task_expression`.
 With it's help, you can implement basically any geometric constraint.
+
+#### Debug Expressions
+Expressions are evaluated during the motion planning and will therefore have changing values, making debugging them a little tricky.
+You can use `self.add_debug_expr`, `self.add_debug_matrix` and `self.add_debug_vector` to add additional arbitrary expressions that are evaluated each time the other expressions are evaluated as well.
+Now you can add
+```python
+self.configure_PlotDebugExpressions(enabled=True)
+```
+to your Giskard config and it will plot the evolution of these expressions over time in `giskardpy/tmp`, after each motion planning attempt.
+This will slow Giskard down, so be sure to remove it once you are done with debugging.
