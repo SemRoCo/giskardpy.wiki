@@ -87,7 +87,15 @@ The constraints programmed as symbolic expressions, for which we use [CasADi](ht
 You are basically using symbols that refer to certain values to creating mathematical that are evaluated in a loop during motion planning.
 They are not evaluated when `make_constraints` is executed!
 Again, the `Goal` base class has a bunch of functions to help you with that.
-
+You should also do
+```python
+import giskardpy.utils.tfwrapper as tf
+from giskardpy import casadi_wrapper as w
+```
+The first one gives you a more convenient interface to tf.
+The second one is a wrapper around CasADi which gives numpy like functions.
+You should only use the wrapper instead of CasADi directly.
+Our `make_constraints` could now look like this
 ```python
     def make_constraints(self):
         root_T_tip = self.get_fk(self.root, self.tip)
