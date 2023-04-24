@@ -1,6 +1,6 @@
 # Get PyCharm
 
-I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a student you can get an academic license for the professional version for free. Use version 2022.1.4, because last time I checked there is some bug in later versions that makes working with ros difficult.
+I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a student you can get an academic license for the professional version for free. Test with v2023.1.
 
 ## Setup PyCharm with a ROS workspace
 
