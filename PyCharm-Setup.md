@@ -1,6 +1,6 @@
 # Get PyCharm
 
-I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a student you can get an academic license for the professional version for free. Test with v2023.1.
+I highly recommend [PyCharm](https://www.jetbrains.com/pycharm/) as IDE. As a student you can get an academic license for the professional version for free. Tested with v2023.1.
 
 ## Setup PyCharm with a ROS workspace
 
