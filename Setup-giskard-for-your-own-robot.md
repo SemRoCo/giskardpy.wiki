@@ -1,82 +1,89 @@
-Giskard has two modes, a **standalone** mode and a **normal** mode. 
+# Setup Giskard for a new Robot
+Giskard can run in three different control modes:
+- **standalone**: Giskard acts as a simple kinematic simulator which integrates the generated commands from goals.  
+- **closed-loop**: Controls a robot in real time by talking to velocity controllers and can listen to feedback. 
+- **open-loop**: Uses the simulation mode from standalone to compute trajectories for motions and send them to a real robot.
 
-## Standalone mode
-The **standalone** mode is intended for testing and does not require a robot.
-All you need is a running roscore and a urdf uploaded to the parameter server.
-A standalone example can be found [here](https://github.com/SemRoCo/giskardpy/blob/master/scripts/giskard_pr2_standalone_example.py). 
-To run this standalone example, you have to install the pr2 description:
-```
-sudo apt install ros-noetic-pr2-description
-```
-Then you can do
-```
-roscore
-roslaunch pr2_description upload_pr2.launch
-rosrun giskardpy giskard_pr2_standalone_example.py
-```
-Alternatively, you can launch `roslaunch giskardpy giskardpy_pr2_standalone.launch`, which will also bring up interactive markers.
-To see what is happening, start rviz
-```
-roscd giskardpy
-rviz -d config/pr2_standalone.rviz
-```
-
-## Normal mode
-
-The **normal** mode is used to control a real or simulated robot. 
-To setup Giskard for a new robot, you have to create your own python rosnode.
-Here is an example for how to set it up for the PR2.
+The selected mode changes how you set up Giskard.
+In general, you always start by creating a new python file where you instantiate a Giskard instance,
+pass one configuration objects and then start it.
+Here is an example for the PR2 in standalone mode:
 ```python
+#!/usr/bin/env python
 import rospy
 
-from giskardpy.configs.default_giskard import Giskard
+from giskardpy.configs.behavior_tree_config import StandAloneBTConfig
+from giskardpy.configs.giskard import Giskard
+from giskardpy.configs.iai_robots.pr2 import PR2CollisionAvoidance, WorldWithPR2Config
+from giskardpy.configs.qp_controller_config import QPControllerConfig
+from giskardpy.configs.robot_interface_config import StandAloneRobotInterfaceConfig
 
-rospy.init_node('giskard')
-
-giskard = Giskard()
-
-# Tell Giskard where to find the robot description
-giskard.add_robot_from_parameter_server(parameter_name='robot_description',
-                                        joint_state_topics=['/joint_states'])
-
-# Tell Giskard to keep track of the robot's localization
-giskard.add_sync_tf_frame('map', 'odom_combined')
-
-# Tell giskard what kind of driver the robot should have. It has to connect to the root link of the robot in it's urdf
-giskard.add_omni_drive_joint(name='omni_drive',
-                             parent_link_name='odom_combined',
-                             child_link_name='base_footprint',
-                             translation_velocity_limit=0.4,
-                             rotation_velocity_limit=0.2,
-                             translation_acceleration_limit=1,
-                             rotation_acceleration_limit=1,
-                             translation_jerk_limit=5,
-                             rotation_jerk_limit=5,
-                             odometry_topic='/pr2_calibrated_with_ft2_without_virtual_joints/base_footprint')
-# Connect Giskard to follow joint trajectory action servers of the robot. It will automatically detect which joints
-# in the urdf belong to it and flag them as controllable
-giskard.add_follow_joint_trajectory_server(namespace='/pr2/whole_body_controller/follow_joint_trajectory',
-                                           state_topic='/pr2/whole_body_controller/state')
-giskard.add_follow_joint_trajectory_server(namespace='/pr2/l_gripper_l_finger_controller/follow_joint_trajectory',
-                                           state_topic='/pr2/l_gripper_l_finger_controller/state')
-giskard.add_follow_joint_trajectory_server(namespace='/pr2/r_gripper_l_finger_controller/follow_joint_trajectory',
-                                           state_topic='/pr2/r_gripper_l_finger_controller/state')
-
-# Tell Giskard how to control the base of the robot
-giskard.add_base_cmd_velocity(cmd_vel_topic='/pr2_calibrated_with_ft2_without_virtual_joints/cmd_vel',
-                              track_only_velocity=False)
-
-# Update the collision avoidance of the base to keep as distance of 20cm
-giskard.overwrite_external_collision_avoidance('omni_drive',
-                                               number_of_repeller=2,
-                                               soft_threshold=0.2,
-                                               hard_threshold=0.1)
-
-# Start Giskard.
-giskard.live()
-
+if __name__ == '__main__':
+    rospy.init_node('giskard')
+    drive_joint_name = 'brumbrum'
+    giskard = Giskard(world_config=WorldWithPR2Config(drive_joint_name=drive_joint_name),
+                      collision_avoidance_config=PR2CollisionAvoidance(drive_joint_name=drive_joint_name),
+                      robot_interface_config=StandAloneRobotInterfaceConfig(
+                          [
+                              'torso_lift_joint',
+                              'head_pan_joint',
+                              'head_tilt_joint',
+                              'r_shoulder_pan_joint',
+                              'r_shoulder_lift_joint',
+                              'r_upper_arm_roll_joint',
+                              'r_forearm_roll_joint',
+                              'r_elbow_flex_joint',
+                              'r_wrist_flex_joint',
+                              'r_wrist_roll_joint',
+                              'l_shoulder_pan_joint',
+                              'l_shoulder_lift_joint',
+                              'l_upper_arm_roll_joint',
+                              'l_forearm_roll_joint',
+                              'l_elbow_flex_joint',
+                              'l_wrist_flex_joint',
+                              'l_wrist_roll_joint',
+                              drive_joint_name,
+                          ]
+                      ),
+                      behavior_tree_config=StandAloneBTConfig(publish_tf=True, publish_js=True),
+                      qp_controller_config=QPControllerConfig())
+    giskard.live()
 ```
-The essence is that you instantiate Giskard, call a functions to configure it and then call `giskard.live()`.
-Check out the [class](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/default_giskard.py) doc strings to see what can be configured. 
-There are also several preconfigured Giskard classes for robots that we have at the IAI [here](https://github.com/SemRoCo/giskardpy/tree/master/src/giskardpy/configs).
-They can be used as inspiration for how to configure similar robots.
+As you can see, Giskard requires 5 config parameters.
+For all classed, there are several example setups for robots owned by the Institute for Artificial intelligence at the University of Bremen [here](https://github.com/SemRoCo/giskardpy/tree/master/src/giskardpy/configs/iai_robots).
+
+## Configuration
+### World Config
+The [world config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/world_config.py) is robot specific, but not mode specific.
+You can set it up for a robot once and reuse it for all modes.
+In short, this config defines a tree that describes the world.
+In simple setups, this means defining a world root link and linking it to the robot urdf with a joint.
+
+### Collision Avoidance Config
+In the [collision avoidance config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/collision_avoidance_config.py), you can load a collision matrix srdf, 
+which contains information about which link pairs of a robot don't need to be checked.
+It also contains a list of links for which collision checking is disabled in general.
+
+### Robot Interface Config
+The [robot interface config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/robot_interface_config.py) 
+defined the interfaces Giskard uses to talk to the robot.
+In the example above, we are using the predefined StandAloneRobotInterfaceConfig.
+Since there is no real robot, we have to tell Giskard which joints it should consider as "controlled".
+
+This config is dependent on the behavior tree config in the sense that a robot can only be controlled
+in closed loop mode, if appropriate interfaces are available and specified here.
+
+### Behavior Tree Config
+This [config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/behavior_tree_config.py) tells Giskard how to build its behavior tree.
+There are 3 predefined configs, one for each control mode.
+The classes have init parameters for the most common changes people want to make, so you probably
+don't have to implement your own class.
+
+### QP Controller Config
+This [config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/qp_controller_config.py) is used to change the QP controller which Giskard uses internally.
+In almost most instances you don't have to implement your own and instead use the predefined one.
+
+## Run Giskard
+After Giskard has been initialized, all you need to call `giskard.live()`.
+This will start the behavior tree and all ROS interface.
+When Giskard prints "Giskard is ready", you can start sending goals to Giskard.
