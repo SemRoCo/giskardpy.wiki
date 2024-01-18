@@ -7,13 +7,12 @@
 - [Homogenous Transformation Matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
 - [Collision Avoidance](https://github.com/SemRoCo/giskardpy/wiki/Collision-Avoidance)
-- [GodMap](https://github.com/SemRoCo/giskardpy/wiki/GodMap)
 
 # Tutorials
 - [Setup Giskard for your own robot](https://github.com/SemRoCo/giskardpy/wiki/Setup-giskard-for-your-own-robot)
-- [Python Interface](https://github.com/SemRoCo/giskardpy/wiki/Python-Interface)
+- [Python Interface (devel)](https://github.com/SemRoCo/giskardpy/wiki/Python-Interface)
+- [Python Interface (master/old)](https://github.com/SemRoCo/giskardpy/wiki/Old-Python-Interface)
 - [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
 
 # Troubleshooting
 - [Troubleshooting](https://github.com/SemRoCo/giskardpy/wiki/troubleshooting)
-
