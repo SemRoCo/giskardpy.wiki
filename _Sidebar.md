@@ -7,6 +7,7 @@
 - [Homogenous Transformation Matrices](https://github.com/SemRoCo/giskardpy/wiki/Math)
 - [World Tree](https://github.com/SemRoCo/giskardpy/wiki/World-Tree)
 - [Collision Avoidance](https://github.com/SemRoCo/giskardpy/wiki/Collision-Avoidance)
+- [Symbolic Expressions](https://github.com/SemRoCo/giskardpy/wiki/SymbolManagerAvoidance)
 
 # Tutorials
 - [Setup Giskard for your own robot](https://github.com/SemRoCo/giskardpy/wiki/Setup-giskard-for-your-own-robot)
