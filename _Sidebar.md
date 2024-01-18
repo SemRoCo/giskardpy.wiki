@@ -13,6 +13,7 @@
 - [Python Interface (devel)](https://github.com/SemRoCo/giskardpy/wiki/Python-Interface)
 - [Python Interface (master/old)](https://github.com/SemRoCo/giskardpy/wiki/Old-Python-Interface)
 - [Symbolic Expressions (devel)](https://github.com/SemRoCo/giskardpy/wiki/SymbolManager)
+- [How to implement new monitors](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-monitors)
 - [How to implement new goals](https://github.com/SemRoCo/giskardpy/wiki/How-to-implement-new-goals)
 
 # Troubleshooting
