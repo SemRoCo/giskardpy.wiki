@@ -71,7 +71,18 @@ Of course, now Giskard doesn't explicitly check if the joint goal was reached an
 
 ### Complex Example
 
-An example for how to use the low level python interface can be found [here](https://github.com/SemRoCo/giskardpy/blob/devel/scripts/examples/python_interface_example.py) or here:
+It is possible to define complex motions with Giskard using monitors and conditions.
+All monitors have a `start_condition` and all motion goals have a `start_condition`, `hold_condition` and `end_condition`.
+A monitor and a motion goal will only become active once its `start_condition` became `True` once.
+In addition, motion goals will be temporarily inactive, if its `hold_condition` is `True` and it will become permanently inactive if its `end_condition` becomes `True`.
+This allows the definition from long monitor/motion goal chains to define motions that can't be described with a single motion goal offered by Giskard's interface.   
+All conditions are logical expressions as strings using the identifiers for monitors that are returned by `giskard.monitors.add_*` functions.
+These identifiers can be combined with `and`, `or`, `not` and `()`, e.g. 
+```python 
+start_condition=f'{monitor1} and ({monitor2} or not {monitor3})'
+```
+
+A complex example can be found [here](https://github.com/SemRoCo/giskardpy/blob/devel/scripts/examples/python_interface_example.py) or here:
 ```python
 import rospy
 from geometry_msgs.msg import PoseStamped
@@ -244,3 +255,45 @@ rospy.loginfo('Send cartesian goal for box.')
 giskard_wrapper.execute()
 rospy.loginfo('Done.')
 ```
+
+### Debugging
+Internally, motion goals are implemented as a collection of monitors and tasks.
+For that reason, the debugging tools might show items that you have not explicitly added.
+For example, a Cartesian pose goal is composed of two tasks, one for the position and one for the orientation.
+
+#### Task Graph
+Once a Goal was parsed by Giskard, it creates a file in `package://giskardpy/tmp/task_graphs`, with the goal id.
+It contains a graph visualization of the goal. 
+For the previous example it looks like this:
+<img src="images/python_interface/task_graph.png" width="100%">
+It is read from top to bottom. 
+Nodes enclosed by hexagons or squares are monitors and nodes enclosed by circles are motion goals.  
+Monitors with a yellow boarder are cancel monitors. 
+When they are called, Giskard will cancel the motion and return an error, when they turn `True`.  
+Monitors with a red boarder are end monitors. 
+Giskard will end a motion when they turn `True`.
+The top line contains the identifier for the monitor/motion goal and underneath are the conditions.
+The colors of the arrow mean the following:
+- Green: parent node is part of the `start_condition` of the child node.
+- Orange: parent node is part of the `hold_condition` of the child node.
+- Red: parent node is part of the `end_condition` of the child node.
+
+#### Gantt Chart
+Once a Goal has finished, Giskard will create a file in `package://giskardpy/tmp/gantt_charts`.
+It shows how the different monitors and tasks change their state over time.
+The gantt chart for the complex example above looks like this.
+<img src="images/python_interface/gantt_chart.png" width="100%">
+The chart is sorted, such that monitors are on top and tasks on the bottom.
+The colors indicate the current state.
+For monitors this means:
+- White: monitor has not started and is `False`
+- Grey: monitor has started and is `False`
+- Dark Green: monitor has started and is `True`
+- Light Green: monitor is `True` and its `stay_true` flag was set.
+- Blue: indicated which monitor caused Giskard to stop the motion.
+
+For motion goals the colors mean:
+- White: not started
+- Dark Green: started
+- Grey: started and on hold
+- Light Green: ended
