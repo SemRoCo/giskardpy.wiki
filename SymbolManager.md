@@ -151,3 +151,12 @@ print(pose_compiled.fast_call(args))
 #  [ 0.  0. -1.  0.]
 #  [ 0.  0.  0.  1.]]
 ```
+
+### WorldTree
+Since you almost certainly want to create expressions that refer to something on the [World Tree](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/model/),
+it has several helpers functions, most notably:
+```python
+root_link_T_tip_link = god_map.world.compose_fk_expression(self, root_link, tip_link)
+```
+To determine the symbols for a particular joint, you have to identify its name and do `god_map.world.joints[joint_name].free_variables`.
+For "normal" joints with one dof, this list will only have one entry.
