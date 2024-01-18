@@ -54,8 +54,9 @@ To change the state of your Monitor, you update the `self.state` parameters as y
 The general idea for expression monitors is the same, but the key differences are that you inherit from
 [ExpressionMonitor](https://github.com/SemRoCo/giskardpy/blob/3bd5672f551e37959132962281d1685c7d9d99d4/src/giskardpy/monitors/monitors.py#L77)
 and that you don't implement a `__call__` function.
-Instead, you define a function using the [CasADi](https://web.casadi.org/) library as a symbolic expression.
-The expression uses symbols from the `symbol_manager` and evaluates to either `0` or `1`.
+Instead, you define a function using the [CasADi](https://web.casadi.org/) library as a symbolic expression, 
+which evaluates to either `0` or `1`.
+Check the symbolic expression [tutorial](https://github.com/SemRoCo/giskardpy/wiki/SymbolManager) for more infos
 ```python
 from typing import Optional
 
