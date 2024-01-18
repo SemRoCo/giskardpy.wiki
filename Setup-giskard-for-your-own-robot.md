@@ -46,10 +46,12 @@ if __name__ == '__main__':
                           ]
                       ),
                       behavior_tree_config=StandAloneBTConfig(publish_tf=True, publish_js=True),
-                      qp_controller_config=QPControllerConfig())
+                      qp_controller_config=QPControllerConfig(),
+                      additional_goal_package_paths=['my_giskard_config'],
+                      additional_monitor_package_paths=['my_giskard_config'])
     giskard.live()
 ```
-As you can see, Giskard requires 5 config parameters.
+As you can see, Giskard requires 7 config parameters.
 For all classed, there are several example setups for robots owned by the Institute for Artificial intelligence at the University of Bremen [here](https://github.com/SemRoCo/giskardpy/tree/master/src/giskardpy/configs/iai_robots).
 
 ## Configuration
@@ -82,6 +84,14 @@ don't have to implement your own class.
 ### QP Controller Config
 This [config](https://github.com/SemRoCo/giskardpy/blob/master/src/giskardpy/configs/qp_controller_config.py) is used to change the QP controller which Giskard uses internally.
 In almost most instances you don't have to implement your own and instead use the predefined one.
+
+### additional_goal_package_paths / additional_monitor_package_paths
+Specify additional paths where Giskard can find custom monitors and motion goals.
+The string you write here is the one used in the python import string.
+For example, if your custom monitor can be imported with `from my_giskard_config.my_monitors import MyPayloadMonitor`,
+you have to add `my_giskard_config`.
+Giskard will look at all files in that package for monitor implementations.
+If your files are in some subfolder, you have to add that in the string, e.g. `my_giskard_config.sub_folder`.
 
 ## Run Giskard
 After Giskard has been initialized, all you need to call `giskard.live()`.
